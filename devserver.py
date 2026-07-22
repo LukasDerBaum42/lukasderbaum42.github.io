@@ -201,7 +201,7 @@ def main():
     parser = argparse.ArgumentParser(description="Hot-reload dev server")
     parser.add_argument("--port",      type=int,   default=8080,            help="HTTP port (default 8080)")
     parser.add_argument("--dir",       type=str,   default=".",             help="Project root (default: cwd)")
-    parser.add_argument("--build-cmd", type=str,   default="make build_dev",help='Build command (default: "make build_dev")')
+    parser.add_argument("--build-cmd", type=str,   default="make build_dev -B",help='Build command (default: "make build_dev -B")')
     parser.add_argument("--build-dir", type=str,   default="build",         help='Dir to serve (default: "build")')
     parser.add_argument("--interval",  type=float, default=0.5,             help="Poll interval in seconds (default 0.5)")
     args = parser.parse_args()

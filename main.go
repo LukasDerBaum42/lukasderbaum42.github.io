@@ -55,8 +55,8 @@ func RenderAbout(title, path, prefix string) templ.Component {
     return templates.BaseLayout(title, path,prefix, src.About())
 }
 
-func RenderGoals(title, path, prefix string) templ.Component {
-    return templates.BaseLayout(title, path,prefix, src.Goals())
+func RenderGames(title, path, prefix string) templ.Component {
+    return templates.BaseLayout(title, path,prefix, src.Games())
 }
 
 func build_german(pages, project_page *map[string]templ.Component){
@@ -65,7 +65,7 @@ func build_german(pages, project_page *map[string]templ.Component){
 	(*pages)["de/"] = templates.BaseLayout("Meine Seite", "de/", prefix, src_i18n_de.HomePage())
 	(*pages)["de/projects/"] = buildProjects("/de","projects/", project_page)
 	(*pages)["de/about/"] = templates.BaseLayout("About me", "de/about/", prefix, src.About())
-	(*pages)["de/goals/"] = templates.BaseLayout("Goals", "de/goals/", prefix, src.Goals())
+	(*pages)["de/games/"] = templates.BaseLayout("Games", "de/games/", prefix, src.Games())
 	(*pages)["de/links/"] = templates.BaseLayout("Links", "de/links/", prefix, src.Links())
 }
 
@@ -102,7 +102,7 @@ func main() {
 		"":  RenderHome("My Site","", prefix),
 		"links/":  RenderLinks("Links","links/", prefix),
 		"about/":  RenderAbout("About","about/",prefix),
-		"goals/":  RenderGoals("Goals","goals/",prefix),
+		"games/":  RenderGames("Games","games/",prefix),
 		"projects/": buildProjects(prefix, "projects/",&project_page),
 	}
 

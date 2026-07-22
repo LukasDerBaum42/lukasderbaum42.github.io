@@ -1,0 +1,17 @@
+package src
+
+templ Flappy() {
+    <canvas id="game" width="1600" height="600"></canvas>
+
+    <script src="/public/games/flappy/wasm_exec.js"></script>
+    <script>
+        const go = new Go();
+
+        WebAssembly.instantiateStreaming(
+            fetch("/public/games/flappy/main.wasm"),
+            go.importObject
+        ).then((result) => {
+            go.run(result.instance);
+        });
+    </script>
+}
