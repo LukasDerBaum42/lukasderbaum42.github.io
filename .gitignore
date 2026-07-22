@@ -2,3 +2,4 @@ build
 
 *templ.go
 *.js
+*.wasm
